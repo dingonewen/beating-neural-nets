@@ -12,6 +12,16 @@
 
 **结论**　已锁定源码和配套权重的身份。下一项实验是验证下载后的权重哈希，并在原版引擎上验证 GTP 落子合法性。
 
+## 2026-12-26 · 基线权重下载与完整性校验 · 已完成
+
+**假设**　通过 fork 的 Git LFS 只下载 selected policy，即可拿到与基线 LFS 指针完全一致的权重文件。
+
+**方法**　在 WSL 从 Ubuntu 官方软件源下载并解包 Git LFS 3.4.1，安装到用户的 `~/.local/bin`。用 `git lfs pull --include='go/6.3/selected/policy.bin' --exclude='' origin` 拉取目标对象，初始化仓库的 LFS 配置后用 `git lfs checkout go/6.3/selected/policy.bin` 检出文件，并用 `sha256sum -c` 校验。
+
+**结果**　实际文件为 36,548,684 字节，SHA-256 与 `AGENTS.md` 中记录的基线一致，校验通过。只检出了一个 LFS 对象。
+
+**结论**　当前 checkout 已具备经过完整性校验的基线权重。引擎的权重加载和 GTP 合法落子留待 smoke test 验证。
+
 ## 新实验模板
 
 ```markdown
