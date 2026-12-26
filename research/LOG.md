@@ -22,6 +22,16 @@
 
 **结论**　当前 checkout 已具备经过完整性校验的基线权重。引擎的权重加载和 GTP 合法落子留待 smoke test 验证。
 
+## 2026-12-26 · Sabaki 对弈与 SGF 导出 · 已完成
+
+**假设**　独立的 GTP adapter 可以让 Sabaki 驱动原版 Skill19，完成落子、pass 和 SGF 保存。
+
+**方法**　使用 Linux 版 Sabaki 0.60.3、已校验的基线权重和 `research/sabaki_gtp.py --seed 17 --visits 256`。设置 19 路和 7.5 贴目，在测试窗口把引擎设为白方，黑方下 D4，保存 SGF 后再测试黑方 pass。另用带命令 ID 的 GTP 请求验证握手和已占点拒绝。
+
+**结果**　Sabaki 的测试棋谱记录黑 D4、白 D16。黑方 pass 后，白方应在 Q16。GTP 已占点测试返回 `occupied`，引擎随后仍可正常应手。Sabaki 成功保存并重新打开测试 SGF。
+
+**结论**　原版引擎已能通过 Sabaki 执行基本对弈并保存棋谱。可以开始人工对弈并记录值得复盘的着手。
+
 ## 新实验模板
 
 ```markdown
